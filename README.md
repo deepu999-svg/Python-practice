@@ -115,4 +115,10 @@ managed PostgreSQL database, and serve the frontend/API behind HTTPS. The
 included Compose setup is for local development.
 
 <img width="1325" height="716" alt="Screenshot 2026-12-15 at 22-17-07 Shipboard · Team issue tracker" src="https://github.com/user-attachments/assets/7b93b4a1-3410-47e1-a2a5-683a63bad878" />
+<img width="1325" height="716" alt="Screenshot 2026-12-15 at 22-19-07 Shipboard · Team issue tracker" src="https://github.com/user-attachments/assets/f7cd9688-2cd3-4fef-8ba0-0df58c47dcb3" />
+<img width="1325" height="635" alt="Screenshot 2026-12-15 at 22-17-38 Shipboard · Team issue tracker" src="https://github.com/user-attachments/assets/d5199ad1-25fb-4aab-ad53-a5558e130423" />
+
+<img width="1325" height="716" alt="Screenshot 2026-12-15 at 22-17-18 Shipboard · Team issue tracker" src="https://github.com/user-attachments/assets/57f59ffb-7f56-4a68-9acb-7f57c00dbf65" />
+
+
 
