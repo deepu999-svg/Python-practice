@@ -114,3 +114,6 @@ npm run build
 For production, set a unique `DJANGO_SECRET_KEY`, set `DJANGO_DEBUG=false`, use a
 managed PostgreSQL database, and serve the frontend/API behind HTTPS. The
 included Compose setup is for local development.
+
+<img width="1325" height="716" alt="Screenshot 2026-12-15 at 22-17-07 Shipboard · Team issue tracker" src="https://github.com/user-attachments/assets/7b93b4a1-3410-47e1-a2a5-683a63bad878" />
+
