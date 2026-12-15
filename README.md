@@ -37,7 +37,7 @@ Welcome to my daily Python practice repository! This repo documents my journey o
    ```
 2. Navigate into a specific day's folder:
    ```bash
-   cd Pythob-practice/day-3
+   cd Python-practice/day-3
    ```
 3. Run the Python script:
    ```bash
