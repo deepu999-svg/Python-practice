@@ -35,3 +35,6 @@ user_copy.clear()                   # {}
 # 11. fromkeys(iterable, value): Create a new dict from keys with a default value
 keys = ["math", "science", "english"]
 marks = dict.fromkeys(keys, 0)      # {'math': 0, 'science': 0, 'english': 0}
+
+
+
