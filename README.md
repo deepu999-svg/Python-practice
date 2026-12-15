@@ -2,7 +2,6 @@
 
 Shipboard is a lightweight issue tracker for small software teams. It combines a
 React Kanban workspace with a Django REST API and PostgreSQL database. The
-original Python practice exercises remain in `day_1/`, `day-2/`, and `day-3/`.
 
 ## What it includes
 
