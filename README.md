@@ -1,48 +1,116 @@
-# 🐍 Daily Python Practice
+# Shipboard — team issue tracker
 
-Welcome to my daily Python practice repository! This repo documents my journey of building strong programming fundamentals, solving logical problems, and writing clean Python code every day.
+Shipboard is a lightweight issue tracker for small software teams. It combines a
+React Kanban workspace with a Django REST API and PostgreSQL database. The
+original Python practice exercises remain in `day_1/`, `day-2/`, and `day-3/`.
 
-## 🎯 Goals
-- Build daily coding consistency and problem-solving habits.
-- Master core Python concepts, data structures, and built-in libraries.
-- Progress from basic exercises to mid-level logic and mini-projects.
+## What it includes
 
-## 📂 Repository Structure
+- JWT sign-up/sign-in, token refresh, and project-scoped admin/developer roles.
+- Multiple private workspaces with project membership and team invitations.
+- Four-stage, drag-and-drop issue board with optimistic updates and persisted
+  ordering.
+- Bug, feature, and chore issues with Markdown descriptions, priority, assignee,
+  and due date.
+- Issue comments, status/priority/assignee audit history, search, and filters.
+- PostgreSQL analytics for open/resolved bugs, priority totals, and overdue work.
+- Seeded demo workspace and one-click demo sign-in.
 
-```text
-.
-├── day_1/       # Core basics & initial practice scripts
-├── day-2/       # Day 2 coding assignments & string/logic exercises
-├── day-3/       # Data structures (lists, tuples, sets, dictionaries)
-└── README.md    # Repository overview and progress tracker
+## Run locally with Docker
+
+Requirements: Docker and the Docker Compose plugin.
+
+```bash
+cp .env.example .env
+docker compose up --build
 ```
 
-## 📅 Progress Log
+Open [http://localhost:5173](http://localhost:5173). The API is available at
+[http://localhost:8000/api/](http://localhost:8000/api/). Docker Compose starts
+PostgreSQL, applies migrations, seeds the demo workspace, and starts both
+development servers.
 
-| Day | Folder | Focus Area / Description | Status |
-| :--- | :--- | :--- | :---: |
-| **Day 01** | [`day_1`](./day_1) | Python Basics & Initial Practice | ✅ |
-| **Day 02** | [`day-2`](./day-2) | Day 2 Assignment & Logic Building | ✅ |
-| **Day 03** | [`day-3`](./day-3) | Core Data Structures (Lists, Tuples, Sets, Dicts) | ✅ |
-| **Day 04** | *Upcoming* | *Functions & Modular Code* | ⏳ |
+Use **Explore the demo workspace** on the sign-in screen, or sign in with:
 
-## 🛠️ Tools & Environment
-- **Language:** Python 3.x
-- **Version Control:** Git & GitHub
+- Admin: `demo` / `DemoPass123!`
+- Developer: `sam` / `DemoPass123!`
 
-## 🚀 How to Run the Code
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Python-pratice
-   ```
-2. Navigate into a specific day's folder:
-   ```bash
-   cd Python-practice/day-3
-   ```
-3. Run the Python script:
-   ```bash
-   python script_name.py
-   ```
+The demo password can be changed through `DEMO_PASSWORD` in `.env`. The seed
+command updates the demo users' passwords each time it runs, and the Compose
+frontend uses the same value for its one-click demo sign-in.
 
----
-*Consistent daily practice leads to mastery. Feel free to explore the code!*
+## Run the services without Docker
+
+Use Python 3.11+ and Node.js 20+. For PostgreSQL, set `DATABASE_URL` to a
+PostgreSQL connection string; SQLite is used when it is omitted.
+
+Backend, from the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+cd backend
+python manage.py migrate
+python manage.py seed_demo
+python manage.py runserver
+```
+
+Frontend, in another terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+The frontend defaults to `http://localhost:8000/api`. Set `VITE_API_URL` if the
+API is hosted elsewhere. To use a non-default frontend origin, add it to
+`CORS_ALLOWED_ORIGINS`. When running without Compose and changing the demo
+password, set `VITE_DEMO_PASSWORD` in `client/.env.local` to match the backend's
+`DEMO_PASSWORD`.
+
+## API overview
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | `/api/auth/register/` | Create an account |
+| POST | `/api/auth/login/` | Obtain access and refresh JWTs |
+| POST | `/api/auth/refresh/` | Refresh an access JWT |
+| GET | `/api/auth/me/` | Current account profile |
+| GET, POST | `/api/projects/` | List or create project workspaces |
+| GET, POST | `/api/projects/{id}/members/` | List or add project members |
+| GET | `/api/projects/{id}/analytics/` | Project summary metrics |
+| GET, POST | `/api/tickets/` | List/filter or create issues |
+| GET, PATCH, DELETE | `/api/tickets/{id}/` | Read, update/move, or admin-delete an issue |
+| GET, POST | `/api/comments/?ticket={id}` | List or add issue comments |
+| GET | `/api/activity/?project={id}` or `?ticket={id}` | List project or issue audit events |
+
+Ticket filters include `project`, `status`, `priority`, `issue_type`,
+`assignee=me`, `assignee=unassigned`, and `search`. A ticket move is persisted
+with a `PATCH` containing its `status` and zero-based `order`.
+
+## Roles
+
+- **Project Admin:** create projects, add members, and delete tickets.
+- **Developer:** create/update tickets and add comments.
+- Every project, ticket, comment, activity, and member endpoint is restricted
+  to the authenticated project's members.
+
+## Tests
+
+```bash
+cd backend
+python manage.py test
+```
+
+Frontend production build:
+
+```bash
+cd client
+npm run build
+```
+
+For production, set a unique `DJANGO_SECRET_KEY`, set `DJANGO_DEBUG=false`, use a
+managed PostgreSQL database, and serve the frontend/API behind HTTPS. The
+included Compose setup is for local development.
